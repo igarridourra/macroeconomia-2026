@@ -9,7 +9,7 @@
     "topics": ["Macroeconomía", "Introducción"],
     "files": {
       "listado": "assets/material/ayudantia-01/ayudantia-01.pdf",
-      "PAUTA": "assets/material/ayudantia-01/PAUTA-ayudantia-01.pdf",
+      "pauta": "assets/material/ayudantia-01/PAUTA-ayudantia-01.pdf",
       "ppt": "assets/material/ayudantia-01/PPT-ayudantia-01.pdf",
       "latex": "assets/material/ayudantia-01/ayudantia-01.tex"
     }
@@ -24,7 +24,7 @@
     "topics": ["Cuentas Nacionales", "PIB", "Componentes"],
     "files": {
       "listado": "assets/material/ayudantia-02/ayudantia-02.pdf",
-      "PAUTA": "assets/material/ayudantia-02/PAUTA-ayudantia-02.pdf",
+      "pauta": "assets/material/ayudantia-02/PAUTA-ayudantia-02.pdf",
       "ppt": "assets/material/ayudantia-02/PPT-ayudantia-02.pdf",
       "latex": "assets/material/ayudantia-02/ayudantia-02.tex"
     }
@@ -39,7 +39,7 @@
     "topics": ["Cuentas Nacionales", "PIB", "Componentes"],
     "files": {
       "listado": "assets/material/ayudantia-03/ayudantia-03.pdf",
-      "PAUTA": "assets/material/ayudantia-03/PAUTA-ayudantia-03.pdf",
+      "pauta": "assets/material/ayudantia-03/PAUTA-ayudantia-03.pdf",
       "ppt": "assets/material/ayudantia-03/PPT-ayudantia-03.pdf",
       "latex": "assets/material/ayudantia-03/ayudantia-03.tex"
     }
@@ -82,7 +82,7 @@
       "listado": "assets/material/ayudantia-05/ayudantia-05.pdf",
       "latex": "assets/material/ayudantia-05/ayudantia-05.tex",
       "ppt": "assets/material/ayudantia-05/PPT-ayudantia-05.pdf",
-      "PAUTA": "assets/material/ayudantia-05/PAUTA-ayudantia-05.pdf"
+      "pauta": "assets/material/ayudantia-05/PAUTA-ayudantia-05.pdf"
     }
   },
   {
@@ -109,7 +109,7 @@
       "listado": "assets/material/ayudantia-06/ayudantia-06.pdf",
       "latex": "assets/material/ayudantia-06/ayudantia-06.tex",
       "ppt": "assets/material/ayudantia-06/PPT-ayudantia-06.pdf",
-      "PAUTA": "assets/material/ayudantia-06/PAUTA-ayudantia-06.pdf"
+      "pauta": "assets/material/ayudantia-06/PAUTA-ayudantia-06.pdf"
     }
   },
   {
@@ -124,7 +124,7 @@
       "listado": "assets/material/ayudantia-07/ayudantia-07.pdf",
       "latex": "assets/material/ayudantia-07/ayudantia-07.tex",
       "ppt": "assets/material/ayudantia-07/PPT-ayudantia-07.pdf",
-      "PAUTA": "assets/material/ayudantia-07/PAUTA-ayudantia-07.pdf"
+      "pauta": "assets/material/ayudantia-07/PAUTA-ayudantia-07.pdf"
     }
   },
   {
@@ -139,7 +139,7 @@
       "listado": "assets/material/ayudantia-08/ayudantia-08.pdf",
       "latex": "assets/material/ayudantia-08/ayudantia-08.tex",
       "ppt": "assets/material/ayudantia-08/PPT-ayudantia-08.pdf",
-      "PAUTA": "assets/material/ayudantia-08/PAUTA-ayudantia-08.pdf"
+      "pauta": "assets/material/ayudantia-08/PAUTA-ayudantia-08.pdf"
     }
   },
   {
