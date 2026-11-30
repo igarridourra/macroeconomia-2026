@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+
+\parindent = 0cm
+\setlist{itemsep=0.6em}
+
+\usepackage{amsmath}
+\usepackage{amssymb,amsfonts,latexsym,cancel}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\norm}[1]{\LVert#1\RVert}
+\usepackage{multirow}
+\usepackage[table,xcdraw]{xcolor}
+
+% Márgenes limpios y compactos para todo el documento
+\usepackage[lmargin=2cm,rmargin=2cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage{xspace}
+
+% ======================================================================
+%  DEFINICIÓN DEL TÍTULO DEL TEMA
+% ======================================================================
+\newcommand{\titulotema}{Modelo Renta-Gasto y Modelo IS-LM}
+
+% ======================================================================
+%  CONFIGURACIÓN DE ENCABEZADOS Y PIES DE PÁGINA (fancyhdr)
+% ======================================================================
+\usepackage{fancyhdr}
+
+% --- Estilo general: desde la página 2 en adelante ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Macroeconomía (580323)}
+\fancyhead[R]{\titulotema}
+\renewcommand{\headrulewidth}{0.5pt} % Sin línea superior
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{Semestre 2026-2}
+\fancyfoot[L]{CMP/IGU/AFR}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --- Estilo exclusivo de la Página 1 ---
+\fancypagestyle{primerapagina}{%
+  \fancyhf{}
+  \fancyhead[L]{\small FACULTAD DE INGENIERÍA\\DEPTO DE INGENIERÍA INDUSTRIAL \\ MACROECONOMÍA (580323)}
+  \fancyhead[R]{\includegraphics[scale=0.13]{escudoudec.jpg}}
+  \renewcommand{\headrulewidth}{0.9pt}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{Semestre 2026-2}
+  \fancyfoot[L]{CMP/IGU/AFR}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+
+% Enlaces
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+
+% Paquete de recuadros avanzados
+\usepackage[many]{tcolorbox}
+
+% ======================================================================
+%  DEFINICIÓN DEL RECUADRO CON BORDES REDONDEADOS Y BARRA AZUL
+% ======================================================================
+\definecolor{headblue}{RGB}{0, 15, 137}      
+\definecolor{frameblue}{RGB}{41, 98, 153}     
+\definecolor{bgsoftblue}{RGB}{247, 249, 253}  
+
+\newtcolorbox{solucion}[1][]{%
+    enhanced,
+    breakable,
+    colback=bgsoftblue,
+    colframe=frameblue!75!black,
+    colbacktitle=headblue,
+    coltitle=white,
+    fonttitle=\bfseries\normalsize,
+    title={Solución:\ifx&#1&\else\ \normalfont\small(#1)\fi},
+    arc=2.5mm,
+    boxrule=0.7pt,
+    titlerule=0pt,
+    toptitle=1.5mm,
+    bottomtitle=1.5mm,
+    left=4mm, right=4mm, top=3mm, bottom=3mm,
+    before skip=4mm,
+    after skip=4mm,
+    skin first=enhanced,
+    skin middle=enhanced,
+    skin last=enhanced,
+    arc=2.5mm,
+    bottomrule=0.7pt,
+    toprule=0.7pt
+}
+
+\newenvironment{solucionpartes}{%
+    \begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=1.2cm, itemsep=0.5em]
+}{%
+    \end{enumerate}
+}
+
+\newcommand{\checkformula}[1]{\noindent\textbf{Chequeo de consistencia: } #1 \quad \checkmark}
+
+% ======================================================================
+%  COMANDOS PERSONALIZADOS
+% ======================================================================
+
+\newcounter{ejercicio}
+\newcommand{\ejercicio}[1][]{%
+  \stepcounter{ejercicio}%
+  \bigskip\noindent\textbf{Ejercicio \arabic{ejercicio}\ifx&#1&\relax.\else\ (#1).\fi}\ %
+}
+
+\newenvironment{partes}
+  {\begin{enumerate}[label=(\alph*), leftmargin=1.0cm]}
+  {\end{enumerate}}
+
+\newenvironment{tabladatos}
+  {\begin{center}}
+  {\end{center}}
+
+\newenvironment{recuadro}[1]{%
+  \noindent\colorbox{black!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \centering\Large\bfseries #1
+    }%
+  }\par\vspace{4mm}\noindent
+}{\par}
+
+\begin{document}
+\thispagestyle{primerapagina}
+
+\vspace*{0.05cm}
+
+\begin{center}
+  {\Large \textbf{Listado 7 -- Macroeconomía (580323)}}\\[0.15cm]
+  {\large \titulotema}
+\end{center}
+
+\bigskip
+
+\textbf{Profesor:} Cristian Mardones, Ph.D. \quad
+\textbf{Ayudantes:} Ignacio Garrido U, Alex Fierro R.
+
+\bigskip
+
+
+
+
+
+%=======================================================================
+% EJERCICIO 2 -- Impuestos y Superávit Presupuestal
+%=======================================================================
+\ejercicio[P]
+A continuación, examinamos el papel que desempeñan los impuestos en la determinación de la renta de equilibrio. Supongamos que tenemos una economía cerrada descrita por las siguientes funciones:
+\begin{align*}
+    C &= 50 + 0{,}8 Y_D & \bar{I} &= 70 & \bar{G} &= 200 & \overline{TR} &= 100 & t &= 0{,}20
+\end{align*}
+
+\begin{partes}
+    \item Calcule el nivel de equilibrio del ingreso y el multiplicador del modelo.
+    \item Calcule tambi\'en el super\'avit presupuestal, $BS$.
+    \item Suponga que $t$ aumenta a $0{,}25$. ?`Cu\'al es el nuevo ingreso de equilibrio? ?`Cu\'al es el nuevo multiplicador?
+    \item Calcule el cambio del super\'avit presupuestal. ?`Deber\'ia esperar que el cambio del super\'avit fuera mayor o menor si $c = 0{,}9$ en lugar de $0{,}8$?
+\end{partes}
+
+
+%=======================================================================
+% EJERCICIO -- Estabilizadores Automáticos
+%=======================================================================
+\ejercicio
+?`Por qu\'e llamamos \textit{estabilizadores autom\'aticos} a mecanismos como el impuesto proporcional al ingreso y el sistema de bienestar social? Escoja uno de estos mecanismos y explique detenidamente c\'omo y por qu\'e influye en las fluctuaciones de la producci\'on.
+
+
+%=======================================================================
+% EJERCICIO 4 -- Presupuesto Equilibrado y Transferencias
+%=======================================================================
+\ejercicio[P]
+Suponga que el Congreso decide reducir los pagos de transferencias (como la asistencia social), pero aumentar las adquisiciones gubernamentales de bienes y servicios en un monto igual. Es decir, ordena un cambio de pol\'itica fiscal tal que $\Delta G = -\Delta TR$.
+
+\begin{partes}
+    \item ?`Se deber\'ia esperar que el ingreso de equilibrio aumente o baje como resultado del cambio? ?`Por qu\'e? Compruebe su respuesta con el siguiente ejemplo: suponga que, al principio, $c = 0{,}8$, $t = 0{,}25$ y $Y_0 = 600$. Ahora, sea $\Delta G = 10$ y $\Delta TR = -10$.
+    \item Encuentre el cambio del ingreso de equilibrio, $\Delta Y_0$.
+    \item ?`Cu\'al es el cambio del super\'avit presupuestal, $\Delta BS$? ?`Por qu\'e cambi\'o $BS$?
+\end{partes}
+
+
+
+%=======================================================================
+% EJERCICIO -- Modelo IS-LM
+%=======================================================================
+\ejercicio[P]
+Conteste usando siempre como referencia la ecuación inicial. Sea:
+\begin{align*}
+    G &= 100, & C &= 200 + \tfrac{3}{4}\, Y_d, & T &= 200 + 0{,}10\, Y, & I &= 900 - 1200\, i, &i &= 10\%.
+\end{align*}
+\begin{partes}
+    \item Encuentre y grafique la funci\'on de la DA.
+    \item Encuentre el multiplicador y el ingreso de equilibrio.
+    \item Encuentre y grafique la funci\'on de la IS.
+
+    \item ¿C\'omo afecta un incremento del gasto p\'ublico de $\Delta G$ la curva IS? Grafique.
+    
+    \item Suponga que la demanda de saldos reales es $L = \tfrac{1}{3}Y - 1200\, i$. Si la oferta monetaria real es $\dfrac{M}{P} = 300$, encuentre la curva LM.
+
+    \item Grafique el equilibrio en el mercado de dinero y muestre cómo se obtiene la LM a partir de este.
+
+    \item ?`C\'omo se modifica la LM del inciso (e) si hay una inflaci\'on del $15\%$?
+    
+    \item ?`Cu\'al es el equilibrio en ambos mercados tomando la IS del inciso (c) y la LM del (e)? Grafique.
+
+\end{partes}
+
+
+
+
+
+
+%=======================================================================
+% EJERCICIO -- Modelo IS-LM
+%=======================================================================
+\ejercicio[Certamen 2025]
+Suponga una econom\'ia cerrada que se caracteriza por las siguientes ecuaciones:
+\begin{align*}
+    C &= 400 + 0{,}7 Y_d, & Y_d &= Y - T, & T &= 0{,}25 Y, & I &= 350 - 15i, \\
+    G &= 300, & L^D &= 0{,}3 Y - 1500i, & \frac{M}{P} &= 600.
+\end{align*}
+\begin{partes}
+    \item ?`Cu\'al es el nivel de producci\'on final, tasa de inter\'es, consumo, balance fiscal e inversi\'on de equilibrio? (Nota: use muchos decimales para determinar la tasa de inter\'es)
+    \item Si la inversi\'on aut\'onoma se reduce a $300$ por una ca\'ida en las expectativas de los inversionistas, ?`cu\'ales son los nuevos niveles de equilibrio para la producci\'on final, tasa de inter\'es, consumo, balance fiscal e inversi\'on? (Nota: use muchos decimales para determinar la tasa de inter\'es)
+\end{partes}
+
+
+
+
+%=======================================================================
+% EJERCICIO -- Equilibrio IS-LM y Déficit Fiscal
+%=======================================================================
+\ejercicio[Certamen 2021]
+Suponga una econom\'ia caracterizada por las siguientes ecuaciones:
+\begin{align*}
+    C &= 420 + 0{,}7 Y_D, & t &= 0{,}2, & TR &= 500, & I &= 4200 - 300i, \\
+    G &= 800, & XN &= 400, & L &= 10Y - 5000i, & \frac{M}{P} &= 2000.
+\end{align*}
+Encuentre la tasa de inter\'es y el nivel de producci\'on de equilibrio. Adem\'as, determine en cu\'anto crece el d\'eficit fiscal si las transferencias aumentan al doble.
+
+
+%=======================================================================
+% EJERCICIO -- Equilibrio IS-LM de Corto Plazo
+%=======================================================================
+\ejercicio[P, Certamen 2023]
+Suponga una econom\'ia que se caracteriza por las siguientes ecuaciones:
+\begin{align*}
+    C &= 600 + 0{,}7(Y - T + TR), & I &= 350 - 15i, & G &= 300, & XN &= 100, \\
+    TR &= 100, & T &= 0{,}2Y, & L^D &= 0{,}5Y - 10i, & \frac{M}{P} &= 1500.
+\end{align*}
+
+\begin{partes}
+    \item ?`Cu\'al es el nivel de producci\'on final y la tasa de inter\'es en el equilibrio de corto plazo? (Nota: estas ecuaciones consideran $i$ en $\%$, es decir, $i = 5$ equivale a $5\%$.)
+    \item ?`C\'omo cambia la respuesta anterior si la inversi\'on aut\'onoma disminuye desde $350$ hasta $300$?
+\end{partes}
+
+
+%=======================================================================
+% EJERCICIO -- Impacto del Gasto Público: Aspa, IS--LM y OA--DA
+%=======================================================================
+\ejercicio[P, Certamen 2021]
+\begin{partes}
+    \item Compare intuitiva y gr\'aficamente la magnitud del impacto que generar\'ia un incremento en el gasto p\'ublico sobre el PIB, considerando el modelo de determinaci\'on de la renta (aspa keynesiana), modelo IS--LM y modelo OA--DA (en el corto, mediano y largo plazo).
+    \item A partir de esta comparaci\'on entre modelos, determine qu\'e factores (par\'ametros, variables o supuestos) son claves para que un mayor gasto p\'ublico efectivamente eleve el PIB.
+\end{partes}
+\end{document}

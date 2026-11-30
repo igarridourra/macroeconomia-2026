@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+
+\parindent = 0cm
+\setlist{itemsep=0.6em}
+
+\usepackage{amsmath}
+\usepackage{amssymb,amsfonts,latexsym,cancel}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\norm}[1]{\LVert#1\RVert}
+\usepackage{multirow}
+\usepackage[table,xcdraw]{xcolor}
+
+% Márgenes limpios y compactos para todo el documento
+\usepackage[lmargin=2cm,rmargin=2cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage{xspace}
+
+% ======================================================================
+%  DEFINICIÓN DEL TÍTULO DEL TEMA
+% ======================================================================
+\newcommand{\titulotema}{Vínculos Exteriores y Modelo Mundell-Fleming}
+
+% ======================================================================
+%  CONFIGURACIÓN DE ENCABEZADOS Y PIES DE PÁGINA (fancyhdr)
+% ======================================================================
+\usepackage{fancyhdr}
+
+% --- Estilo general: desde la página 2 en adelante ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Macroeconomía (580323)}
+\fancyhead[R]{\titulotema}
+\renewcommand{\headrulewidth}{0.5pt} % Sin línea superior
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{Semestre 2026-2}
+\fancyfoot[L]{CMP/IGU/AFR}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --- Estilo exclusivo de la Página 1 ---
+\fancypagestyle{primerapagina}{%
+  \fancyhf{}
+  \fancyhead[L]{\small FACULTAD DE INGENIERÍA\\DEPTO DE INGENIERÍA INDUSTRIAL \\ MACROECONOMÍA (580323)}
+  \fancyhead[R]{\includegraphics[scale=0.13]{escudoudec.jpg}}
+  \renewcommand{\headrulewidth}{0.9pt}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{Semestre 2026-2}
+  \fancyfoot[L]{CMP/IGU/AFR}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+
+% Enlaces
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+
+% Paquete de recuadros avanzados
+\usepackage[many]{tcolorbox}
+
+% ======================================================================
+%  DEFINICIÓN DEL RECUADRO CON BORDES REDONDEADOS Y BARRA AZUL
+% ======================================================================
+\definecolor{headblue}{RGB}{0, 15, 137}      
+\definecolor{frameblue}{RGB}{41, 98, 153}     
+\definecolor{bgsoftblue}{RGB}{247, 249, 253}  
+
+\newtcolorbox{solucion}[1][]{%
+    enhanced,
+    breakable,
+    colback=bgsoftblue,
+    colframe=frameblue!75!black,
+    colbacktitle=headblue,
+    coltitle=white,
+    fonttitle=\bfseries\normalsize,
+    title={Solución:\ifx&#1&\else\ \normalfont\small(#1)\fi},
+    arc=2.5mm,
+    boxrule=0.7pt,
+    titlerule=0pt,
+    toptitle=1.5mm,
+    bottomtitle=1.5mm,
+    left=4mm, right=4mm, top=3mm, bottom=3mm,
+    before skip=4mm,
+    after skip=4mm,
+    skin first=enhanced,
+    skin middle=enhanced,
+    skin last=enhanced,
+    arc=2.5mm,
+    bottomrule=0.7pt,
+    toprule=0.7pt
+}
+
+\newenvironment{solucionpartes}{%
+    \begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=1.2cm, itemsep=0.5em]
+}{%
+    \end{enumerate}
+}
+
+\newcommand{\checkformula}[1]{\noindent\textbf{Chequeo de consistencia: } #1 \quad \checkmark}
+
+% ======================================================================
+%  COMANDOS PERSONALIZADOS
+% ======================================================================
+
+\newcounter{ejercicio}
+\newcommand{\ejercicio}[1][]{%
+  \stepcounter{ejercicio}%
+  \bigskip\noindent\textbf{Ejercicio \arabic{ejercicio}\ifx&#1&\relax.\else\ (#1).\fi}\ %
+}
+
+\newenvironment{partes}
+  {\begin{enumerate}[label=(\alph*), leftmargin=1.0cm]}
+  {\end{enumerate}}
+
+\newenvironment{tabladatos}
+  {\begin{center}}
+  {\end{center}}
+
+\newenvironment{recuadro}[1]{%
+  \noindent\colorbox{black!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \centering\Large\bfseries #1
+    }%
+  }\par\vspace{4mm}\noindent
+}{\par}
+
+\begin{document}
+\thispagestyle{primerapagina}
+
+\vspace*{0.05cm}
+
+\begin{center}
+  {\Large \textbf{Listado 9 -- Macroeconomía (580323)}}\\[0.15cm]
+  {\large \titulotema}
+\end{center}
+
+\bigskip
+
+\textbf{Profesor:} Cristian Mardones, Ph.D. \quad
+\textbf{Ayudantes:} Ignacio Garrido U, Alex Fierro R.
+
+\bigskip
+%=======================================================================
+% EJERCICIO -- Depreciaci\'on y Devaluaci\'on
+%=======================================================================
+\ejercicio
+?`Cu\'al es la diferencia entre depreciaci\'on y devaluaci\'on?
+
+
+%=======================================================================
+% EJERCICIO -- Eficacia de la Pol\'itica Monetaria
+%=======================================================================
+\ejercicio
+Explique c\'omo y por qu\'e la pol\'itica monetaria mantiene su eficacia cuando hay una movilidad perfecta del capital.
+
+
+%=======================================================================
+% EJERCICIO -- Banco Central y D\'eficit de la Balanza de Pagos
+%=======================================================================
+\ejercicio
+Se dice que un banco central es un elemento necesario en un d\'eficit de la balanza de pagos. ?`Cu\'al es la explicaci\'on de este argumento?
+
+%=======================================================================
+% EJERCICIO -- Pol\'itica Monetaria en Pleno Empleo
+%=======================================================================
+\ejercicio[Certamen 2014]
+Explique con fundamentos dos razones por las cuales la pol\'itica monetaria podr\'ia no tener efecto para estimular la econom\'ia al nivel de pleno empleo.
+
+
+
+
+
+%=======================================================================
+% EJERCICIO -- Mundell--Fleming: Disminuci\'on de la Inversi\'on Aut\'onoma con Tipo de Cambio Fijo
+%=======================================================================
+\ejercicio[P, Examen Recuperativo 2022]
+Explique y grafique con el modelo Mundell--Fleming c\'omo una disminuci\'on en la inversi\'on aut\'onoma afectar\'ia a una peque\~na econom\'ia abierta con tipo de cambio fijo y perfecta movilidad de capitales. Describa cuidadosamente los efectos sobre el PIB y el consumo, la tasa de inter\'es, el tipo de cambio nominal, el nivel de reservas internacionales y la oferta monetaria.
+
+
+%=======================================================================
+% EJERCICIO -- Mundell--Fleming: Ca\'ida de la Actividad Mundial
+%=======================================================================
+\ejercicio[Certamen 2022]
+Use el modelo Mundell--Fleming para graficar los cambios generados por una ca\'ida en la actividad econ\'omica mundial sobre una peque\~na econom\'ia abierta con tipo de cambio flexible y perfecta movilidad de capitales. A partir de su an\'alisis determine el efecto final sobre el PIB, tasa de inter\'es, precio de los bonos, importaciones y tipo de cambio nominal.
+
+
+%=======================================================================
+% EJERCICIO -- Gasto de Gobierno con Capital Perfectamente M\'ovil
+%=======================================================================
+\ejercicio[P]
+Suponga que el capital es perfectamente m\'ovil, el nivel de precios est\'a fijo y el tipo de cambio es flexible; luego, suponga que aumentan las compras del gobierno. Usando el modelo Mundell-Fleming, grafique esta situaci\'on y explique detalladamente por qu\'e no hay ning\'un efecto sobre los niveles de equilibrio de la producci\'on y la tasa de inter\'es.
+
+
+%=======================================================================
+% EJERCICIO -- Impacto del Consumo Aut\'onomo en Distintos Modelos
+%=======================================================================
+\ejercicio[Certamen 2024]
+Analice gr\'aficamente la magnitud del impacto que generar\'ia un incremento en el consumo aut\'onomo sobre el PIB, considerando el modelo IS--LM en el caso cl\'asico, el modelo Mundell--Fleming con tipo de cambio flexible y el modelo de OA--DA en el largo plazo. A partir de su an\'alisis se\~nale qu\'e modelo exhibe el mayor impacto en el PIB.
+
+
+
+%=======================================================================
+% EJERCICIO -- Mundell--Fleming: Equilibrio y Aumento del Gasto
+%=======================================================================
+\ejercicio[P, Certamen 2022]
+Asumiendo la siguiente econom\'ia con tipo de cambio flexible y perfecta movilidad de capitales (variables internacionales con $^*$):
+
+\medskip
+\textbf{Mercado de bienes:}
+\begin{align*}
+    C &= 1000 + 0{,}8\,Y_D, & Y_D &= Y - T, & T &= 0{,}2\,Y, \\
+    I &= 800 - 100\,i, & G &= 600, \\
+    X &= 55 + 2\,\frac{eP^*}{P} + 0{,}05\,Y^*, & M &= 1100 - 4\,\frac{eP^*}{P} + 0{,}2\,Y, \\
+    P^* &= 1, & Y^* &= 10000
+\end{align*}
+
+\textbf{Mercado de dinero:}
+\begin{align*}
+    L^d = 0{,}4\,Y - 1000\,i, \qquad M^s = 5000, \qquad P = 1
+\end{align*}
+
+\textbf{Tasa de inter\'es internacional:}
+\begin{align*}
+    i^* = 0{,}10
+\end{align*}
+
+\begin{partes}
+    \item Calcule los valores de equilibrio para el PIB, exportaciones netas, tipo de cambio nominal, consumo y balance fiscal.
+    \item Indique el efecto sobre el equilibrio si el gasto p\'ublico aumenta en $100$ unidades.
+\end{partes}
+
+
+
+%=======================================================================
+% EJERCICIO -- Mundell--Fleming: Aumento de la Oferta Monetaria
+%=======================================================================
+\ejercicio[Certamen 2024]
+Suponga que la econom\'ia de un pa\'is con tipo de cambio flexible y perfecta movilidad de capitales se puede caracterizar en el corto plazo por las siguientes ecuaciones:
+
+\medskip
+\textbf{Mercado de bienes:}
+\begin{align*}
+    C &= 800 + 0{,}75\,Y_D, & T &= 0{,}2\,Y, & TR &= 600, & I &= 600 - 500\,i, & G &= 800, \\
+    X &= 300 + 3\,\frac{eP^f}{P} + 0{,}01\,Y^f, & M &= 250 - 40\,\frac{eP^f}{P} + 0{,}15\,Y, \\
+    P^f &= 1, & Y^f &= 100000
+\end{align*}
+
+\textbf{Mercado de dinero:}
+\begin{align*}
+    L^d = Y - 15000\,i, \qquad M^s = 3000, \qquad P = 1
+\end{align*}
+
+\textbf{Tasa de inter\'es internacional:}
+\begin{align*}
+    i^f = 0{,}3
+\end{align*}
+
+Calcule los valores del PIB, consumo, exportaciones, importaciones, inversi\'on, balance fiscal y tipo de cambio nominal. ?`C\'omo cambian las variables anteriores si la oferta monetaria se incrementa a $3500$?
+
+
+%=======================================================================
+% EJERCICIO -- Mundell--Fleming: Reducci\'on de la Tasa Impositiva
+%=======================================================================
+\ejercicio[P, Certamen 2025]
+Suponga la siguiente econom\'ia peque\~na, abierta al comercio internacional, con tipo de cambio flexible y perfecta movilidad de capitales.
+\begin{align*}
+    C &= 300 + 0{,}75\,Y_d, & Y_d &= Y - T + TR, & T &= 0{,}3\,Y, \\
+    TR &= 0, & I &= 700 - 100\,i, & G &= 500, \\
+    X &= 50 + 2\,\frac{eP'}{P} + 0{,}05\,Y^*, & M &= 500 - 4\,\frac{eP'}{P} + 0{,}1\,Y, \\[0.4em]
+    P' &= 1, & Y^* &= 10000, & P &= 1, \\
+    L^d &= 0{,}4\,Y - 100\,i, & M^s &= 2000, & i^* &= 0{,}08.
+\end{align*}
+Calcule los valores de equilibrio para $Y$, $C$, $e$, $XN$ y el balance fiscal, luego recalcule asumiendo que la tasa impositiva baja desde el $30\%$ actual hasta $20\%$.
+
+\end{document}

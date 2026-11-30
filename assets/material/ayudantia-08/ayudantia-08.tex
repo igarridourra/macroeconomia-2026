@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+
+\parindent = 0cm
+\setlist{itemsep=0.6em}
+
+\usepackage{amsmath}
+\usepackage{amssymb,amsfonts,latexsym,cancel}
+\providecommand{\abs}[1]{\lvert#1\rvert}
+\providecommand{\norm}[1]{\LVert#1\RVert}
+\usepackage{multirow}
+\usepackage[table,xcdraw]{xcolor}
+
+% Márgenes limpios y compactos para todo el documento
+\usepackage[lmargin=2cm,rmargin=2cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage{xspace}
+
+% ======================================================================
+%  DEFINICIÓN DEL TÍTULO DEL TEMA
+% ======================================================================
+\newcommand{\titulotema}{Estática comparativa y política económica en IS-LM}
+
+% ======================================================================
+%  CONFIGURACIÓN DE ENCABEZADOS Y PIES DE PÁGINA (fancyhdr)
+% ======================================================================
+\usepackage{fancyhdr}
+
+% --- Estilo general: desde la página 2 en adelante ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Macroeconomía (580323)}
+\fancyhead[R]{\titulotema}
+\renewcommand{\headrulewidth}{0.5pt} % Sin línea superior
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{Semestre 2026-2}
+\fancyfoot[L]{CMP/IGU/AFR}
+\renewcommand{\footrulewidth}{0.5pt}
+
+% --- Estilo exclusivo de la Página 1 ---
+\fancypagestyle{primerapagina}{%
+  \fancyhf{}
+  \fancyhead[L]{\small FACULTAD DE INGENIERÍA\\DEPTO DE INGENIERÍA INDUSTRIAL \\ MACROECONOMÍA (580323)}
+  \fancyhead[R]{\includegraphics[scale=0.13]{escudoudec.jpg}}
+  \renewcommand{\headrulewidth}{0.9pt}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{Semestre 2026-2}
+  \fancyfoot[L]{CMP/IGU/AFR}
+  \renewcommand{\footrulewidth}{0.5pt}
+}
+
+% Enlaces
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+}
+
+% Paquete de recuadros avanzados
+\usepackage[many]{tcolorbox}
+
+% ======================================================================
+%  DEFINICIÓN DEL RECUADRO CON BORDES REDONDEADOS Y BARRA AZUL
+% ======================================================================
+\definecolor{headblue}{RGB}{0, 15, 137}      
+\definecolor{frameblue}{RGB}{41, 98, 153}     
+\definecolor{bgsoftblue}{RGB}{247, 249, 253}  
+
+\newtcolorbox{solucion}[1][]{%
+    enhanced,
+    breakable,
+    colback=bgsoftblue,
+    colframe=frameblue!75!black,
+    colbacktitle=headblue,
+    coltitle=white,
+    fonttitle=\bfseries\normalsize,
+    title={Solución:\ifx&#1&\else\ \normalfont\small(#1)\fi},
+    arc=2.5mm,
+    boxrule=0.7pt,
+    titlerule=0pt,
+    toptitle=1.5mm,
+    bottomtitle=1.5mm,
+    left=4mm, right=4mm, top=3mm, bottom=3mm,
+    before skip=4mm,
+    after skip=4mm,
+    skin first=enhanced,
+    skin middle=enhanced,
+    skin last=enhanced,
+    arc=2.5mm,
+    bottomrule=0.7pt,
+    toprule=0.7pt
+}
+
+\newenvironment{solucionpartes}{%
+    \begin{enumerate}[label=\textbf{(\alph*)}, leftmargin=1.2cm, itemsep=0.5em]
+}{%
+    \end{enumerate}
+}
+
+\newcommand{\checkformula}[1]{\noindent\textbf{Chequeo de consistencia: } #1 \quad \checkmark}
+
+% ======================================================================
+%  COMANDOS PERSONALIZADOS
+% ======================================================================
+
+\newcounter{ejercicio}
+\newcommand{\ejercicio}[1][]{%
+  \stepcounter{ejercicio}%
+  \bigskip\noindent\textbf{Ejercicio \arabic{ejercicio}\ifx&#1&\relax.\else\ (#1).\fi}\ %
+}
+
+\newenvironment{partes}
+  {\begin{enumerate}[label=(\alph*), leftmargin=1.0cm]}
+  {\end{enumerate}}
+
+\newenvironment{tabladatos}
+  {\begin{center}}
+  {\end{center}}
+
+\newenvironment{recuadro}[1]{%
+  \noindent\colorbox{black!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \centering\Large\bfseries #1
+    }%
+  }\par\vspace{4mm}\noindent
+}{\par}
+
+\begin{document}
+\thispagestyle{primerapagina}
+
+\vspace*{0.05cm}
+
+\begin{center}
+  {\Large \textbf{Listado 8 -- Macroeconomía (580323)}}\\[0.15cm]
+  {\large \titulotema}
+\end{center}
+
+\bigskip
+
+\textbf{Profesor:} Cristian Mardones, Ph.D. \quad
+\textbf{Ayudantes:} Ignacio Garrido U, Alex Fierro R.
+
+\bigskip
+
+
+
+%=======================================================================
+% EJERCICIO -- Mercado del Dinero y Modelo IS-LM
+%=======================================================================
+\ejercicio[P, Certamen 2021]
+Analice y grafique detalladamente el efecto en el mercado del dinero provocado por un incremento de la sensibilidad de la demanda de dinero al nivel de ingreso. Luego, explique y grafique c\'omo cambia el equilibrio en el modelo IS--LM.
+
+%=======================================================================
+% EJERCICIO 3 -- Derivación de la Curva DA y Casos Extremos
+%=======================================================================
+\ejercicio[P, Certamen 2013]
+A partir del equilibrio en el mercado de bienes y de activos encuentre una expresi\'on matem\'atica de la curva de DA. Finalmente, con la ecuaci\'on para la curva de DA, demuestre que, si cumple el supuesto del caso cl\'asico, la pol\'itica fiscal no puede desplazar la curva de DA; luego, demuestre que, si se cumple el supuesto de la trampa de liquidez, la pol\'itica monetaria no puede desplazar la curva de DA.
+
+
+%=======================================================================
+% EJERCICIO 1 -- Reforma Tributaria y PIB
+%=======================================================================
+\ejercicio[Certamen 2014]
+Actualmente se discute en el pa\'is la reforma tributaria y educacional, por lo cual algunos analistas sostienen que hasta con un modelo macroecon\'omico sencillo estudiado en un curso de pregrado, es posible identificar que el alza del impuesto a la renta disminuir\'ia el PIB ($\Delta Y/\Delta t$). Siguiendo la misma l\'ogica del modelo, ?`est\'a usted de acuerdo con este an\'alisis? Argumente.
+
+%=======================================================================
+% EJERCICIO 2 -- Propensión Marginal a Consumir en el Modelo IS-LM
+%=======================================================================
+\ejercicio[P, Certamen 2014]
+Demuestre matem\'aticamente que bajo los supuestos del modelo IS--LM el incremento de la propensi\'on marginal a consumir genera un efecto positivo en el producto y en la tasa de inter\'es de equilibrio.
+
+
+
+%=======================================================================
+% EJERCICIO 4 -- Estática Comparativa ante un Alza en la Tasa Impositiva
+%=======================================================================
+\ejercicio[Certamen 2021]
+A partir de las siguientes ecuaciones del modelo IS--LM, formule y obtenga a trav\'es de est\'atica comparativa el efecto sobre el PIB y tasa de inter\'es provocada por un alza en la tasa impositiva:
+\begin{align*}
+    IS : \quad Y &= [C + cTR + c(1 - t)Y] + (I - bi) + G \\
+    LM : \quad \frac{M}{P} &= kY - hi
+\end{align*}
+
+%=======================================================================
+% EJERCICIO 5 -- Tasa de Impuesto a la Renta en el Caso Clásico
+%=======================================================================
+\ejercicio[Certamen 2022]
+Use el modelo IS-LM para graficar cuál es el impacto de disminuir la tasa del impuesto a la renta en el caso clásico. Luego, determine cómo cambiaría el PIB, tasa de interés, consumo, inversión y balance fiscal.
+
+%=======================================================================
+% EJERCICIO 6 -- Estática Comparativa ante un Alza en las Transferencias
+%=======================================================================
+\ejercicio[Certamen 2024]
+A partir de las siguientes ecuaciones del modelo IS--LM, formule la diferencial total y obtenga a trav\'es de est\'atica comparativa el efecto sobre el PIB y tasa de inter\'es provocada por un alza en las transferencias ($TR$):
+\begin{align*}
+    IS : \quad Y &= [C + cTR + c(1 - t)Y] + (I - bi) + G \\
+    LM : \quad \frac{M}{P} &= kY - hi
+\end{align*}
+
+%=======================================================================
+% EJERCICIO 7 -- Consumo Sensible a la Tasa de Interés y Gasto Público
+%=======================================================================
+\ejercicio[Certamen 2025]
+Suponga una econom\'ia caracterizada por las ecuaciones del modelo IS--LM, pero en la cual el consumo es sensible a la producci\'on y a la tasa de inter\'es, tal como se detalla a continuaci\'on. Determine con un an\'alisis diferencial de est\'atica comparativa si el impacto del gasto p\'ublico sobre la producci\'on final de equilibrio es mayor o menor que en una econom\'ia en la cual el consumo es insensible a la tasa de inter\'es.
+\begin{align*}
+    Y &= [C + c_YTR + c_Y(1 - t)Y - c_i i] + [(I - bi) + G + XN] \\
+    \frac{M}{P} &= kY - hi
+\end{align*}
+
+%=======================================================================
+% EJERCICIO -- Estática Comparativa con Consumo Sensible a la Tasa de Interés
+%=======================================================================
+%=======================================================================
+% EJERCICIO -- Est\'atica Comparativa IS--LM con Consumo Sensible a la Tasa de Inter\'es
+%=======================================================================
+\ejercicio[P]
+ Realice est\'atica comparativa con el modelo IS--LM bajo el supuesto de que la funci\'on de consumo depende negativamente de la tasa de inter\'es:
+\begin{align*}
+    IS &: \quad Y = \left[C + c_Y\, TR + c_Y(1-t)\,Y - c_i\, i\right] + (I - b\,i) + G + XN \\
+    LM &: \quad \frac{M}{P} = k\,Y - h\,i
+\end{align*}
+
+\begin{partes}
+    \item Resuelva el modelo con \'algebra matricial utilizando la regla de Cramer.
+    \item ?`C\'omo cambia el impacto sobre $Y$ e $i$ ante un aumento de $G$ o de $M$?
+\end{partes}
+
+\end{document}

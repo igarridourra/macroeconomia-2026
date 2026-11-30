@@ -81,7 +81,8 @@
     "files": {
       "listado": "assets/material/ayudantia-05/ayudantia-05.pdf",
       "latex": "assets/material/ayudantia-05/ayudantia-05.tex",
-      "ppt": "assets/material/ayudantia-05/PPT-ayudantia-05.pdf"
+      "ppt": "assets/material/ayudantia-05/PPT-ayudantia-05.pdf",
+      "PAUTA": "assets/material/ayudantia-05/PAUTA-ayudantia-05.pdf"
     }
   },
   {
@@ -107,8 +108,66 @@
     "files": {
       "listado": "assets/material/ayudantia-06/ayudantia-06.pdf",
       "latex": "assets/material/ayudantia-06/ayudantia-06.tex",
-      "ppt": "assets/material/ayudantia-06/PPT-ayudantia-06.pdf"
+      "ppt": "assets/material/ayudantia-06/PPT-ayudantia-06.pdf",
+      "PAUTA": "assets/material/ayudantia-06/PAUTA-ayudantia-06.pdf"
+    }
+  },
+  {
+    "id": "ayudantia-07",
+    "title": "Ayudantía 07 — Modelo Renta-Gasto y Modelo IS-LM",
+    "description": "Modelo Renta-Gasto y Modelo IS-LM",
+    "category": "Ayudantías",
+    "date": "2026-10-12",
+    "authors": ["Ignacio Garrido", "Alex Fierro"],
+    "topics": ["Modelo Renta-Gasto", "Modelo IS-LM"],
+    "files": {
+      "listado": "assets/material/ayudantia-07/ayudantia-07.pdf",
+      "latex": "assets/material/ayudantia-07/ayudantia-07.tex",
+      "ppt": "assets/material/ayudantia-07/PPT-ayudantia-07.pdf",
+      "PAUTA": "assets/material/ayudantia-07/PAUTA-ayudantia-07.pdf"
+    }
+  },
+  {
+    "id": "ayudantia-08",
+    "title": "Ayudantía 08 — Estática comparativa y política económica en IS-LM",
+    "description": "Estática comparativa y política económica en IS-LM",
+    "category": "Ayudantías",
+    "date": "2026-11-19",
+    "authors": ["Ignacio Garrido", "Alex Fierro"],
+    "topics": ["Estatica comparativa", "Politica economica en IS-LM"],
+    "files": {
+      "listado": "assets/material/ayudantia-08/ayudantia-08.pdf",
+      "latex": "assets/material/ayudantia-08/ayudantia-08.tex",
+      "ppt": "assets/material/ayudantia-08/PPT-ayudantia-08.pdf",
+      "PAUTA": "assets/material/ayudantia-08/PAUTA-ayudantia-08.pdf"
+    }
+  },
+  {
+    "id": "ayudantia-09",
+    "title": "Ayudantía 09 — Vínculos Exteriores y Modelo Mundell-Fleming",
+    "description": "Vínculos Exteriores y Modelo Mundell-Fleming",
+    "category": "Ayudantías",
+    "date": "2026-11-26",
+    "authors": ["Ignacio Garrido", "Alex Fierro"],
+    "topics": ["Vinculos Exteriores", "Modelo Mundell-Fleming"],
+    "files": {
+      "listado": "assets/material/ayudantia-09/ayudantia-09.pdf",
+      "latex": "assets/material/ayudantia-09/ayudantia-09.tex",
+      "ppt": "assets/material/ayudantia-09/PPT-ayudantia-09.pdf",
+      "PAUTA": "assets/material/ayudantia-09/PAUTA-ayudantia-09.pdf"
+    }
+  },  
+  {
+    "id": "Certamenes-C2",
+    "title": "Certamenes 2 Compilados",
+    "description": "Compilado C2 desde 2014 aprox.",
+    "category": "Ayudantías",
+    "date": "2026-12-04",
+    "authors": ["Ignacio Garrido", "Alex Fierro"],
+    "topics": ["Política Fiscal", "Política Monetaria"],
+    "files": {
+      "listado": "assets/material/Certamenes-C2/compilado-certamenes-c2.pdf",
+      "latex": "assets/material/Certamenes-C2/compilado-certamenes-c2.tex"
     }
   }
-
 ]
