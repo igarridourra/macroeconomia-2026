@@ -166,8 +166,8 @@
     "authors": ["Ignacio Garrido", "Alex Fierro"],
     "topics": ["Política Fiscal", "Política Monetaria"],
     "files": {
-      "listado": "assets/material/Certamenes-C2/compilado-certamenes-c2.pdf",
-      "latex": "assets/material/Certamenes-C2/compilado-certamenes-c2.tex"
+      "listado": "assets/material/certamenes-c2/compilado-certamenes-c2.pdf",
+      "latex": "assets/material/certamenes-c2/compilado-certamenes-c2.tex"
     }
   }
 ]
